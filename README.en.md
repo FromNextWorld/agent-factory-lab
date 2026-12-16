@@ -2,9 +2,21 @@
 
 [中文](README.md) · [Worked example](examples/last-stop.md) · [Architecture](docs/architecture.md) · [Acceptance checks](docs/acceptance.md)
 
-**What did the team ship? What did the audience do?** Each question has its own record, owner and evidence.
+**One workbench, one execution queue, two kinds of evidence.** A work order records what the team delivered. An experiment records what the audience did in response. Both refer to the same version of the work.
 
-The **Factory** turns an approved proposal into one work order with a responsible producer. It returns a reviewed artifact, a version and reproducible checks. The **Cognition Lab** records a surprising observation, proposes an explanation and tests the smallest thing that could disprove it. A person approves the experiment, reviews the final package and separately authorizes its release.
+## How the Factory runs
+
+1. **Intake.** Direct maintenance jobs, tasks mirrored from a production pipeline, and approved experiment orders share a queue. Every job retains its source and permission scope.
+2. **Reuse.** Check the original asset, the relevant part of a Skill and the permissions of the receiving station. Track recommendations, opens and actual use separately.
+3. **Dispatch.** Check dependencies and assign a single current holder. The reference setup uses Gemini for interactive planning and review, Claude for feature work, Codex for precise fixes, and DSH for eligible background tasks. These roles can be replaced.
+4. **Handoff.** Pass a concise record of the goal, version, changes, first failure, checks and remaining work. Keep rework on the original order.
+5. **Acceptance.** Run the agreed checks or record a human decision. Register the approved asset by reference. Record a reusable fix in the relevant Skill when a problem occurred.
+
+A repair can end here. An experiment hands the reviewed package back to the same proposal for a release decision. A local SQLite queue stores frequent state changes. The asset index, tool catalog and shared Skills can be versioned independently of the original media.
+
+## Where the Cognition Lab joins
+
+The **Cognition Lab** records a surprising observation, proposes an explanation and tests the smallest thing that could disprove it. A person approves the experiment, reviews the final package and separately authorizes its release.
 
 | Stage | What changes | What remains open |
 | --- | --- | --- |
@@ -24,6 +36,6 @@ In the fictional *Last Bus* example, four people discuss the plot against a base
 
 The three-attempt budget and the ten-post comparison are operating choices for this workflow. They do not establish statistical significance. The [evidence guide](docs/evidence.md) describes what can and cannot be inferred.
 
-This is an open architecture kit in Markdown and Mermaid. The detailed field guides are in Chinese. All examples are fictional. The production server, private records, artwork, credentials and live accounts are outside this repository.
+This is an open architecture kit in Markdown and Mermaid. The detailed field guides and 24 acceptance scenarios are in Chinese. All examples are fictional. The production server, private records, artwork, credentials and live accounts are outside this repository.
 
 [MIT License](LICENSE) · FromNextWorld
