@@ -4,6 +4,18 @@
 
 **One workbench, one execution queue, two kinds of evidence.** A work order records what the team delivered. An experiment records what the audience did in response. Both refer to the same version of the work.
 
+## Install the Chinese-language Orca plugin
+
+1. In Orca desktop 1.4.311 or newer, open **Settings → Plugins → Add plugin → From a Git URL…**. Paste `https://github.com/FromNextWorld/agent-factory-lab.git`. For an unmerged PR, append `#` and its 40-character commit SHA. Verify the publisher, version and commit before installing.
+2. Review the source and access prompt. This is a **trusted Node worker** with your OS account's access. It requests `storage:own` for records, `workspace:read` for target selection and `agent:launch` to start an agent after explicit preview and confirmation.
+3. Enable it under **Installed**. In a workspace, click the blocks icon **工厂与认知实验室** in the right sidebar. Choose **新建工单** for a job, **提出假说** for a hypothesis or **打开独立示例** for a separate fictional exercise. No npm install, server or AI credentials required for the local workflow.
+
+Records are shared across workspaces on this Orca host. Assets are references. Approvals, receipts and counts are manual. No automatic publishing or platform verification. Use **交接摘要** for manual handoff. Optional agent startup uses your configured agent, may incur charges and confirms terminal startup only. Check actual progress yourself.
+
+Use **Updates** to update. Export records for reference under **数据与权限** before removing the plugin via **Installed → ⋯ → Remove…**. See [Orca's installation guide](https://api.onorca.dev/docs/plugins/overview).
+
+The reference architecture below also covers external pipelines, SQLite, automated checks and background scheduling beyond this local plugin.
+
 ## How the Factory runs
 
 1. **Intake.** Direct maintenance jobs, tasks mirrored from a production pipeline, and approved experiment orders share a queue. Every job retains its source and permission scope.
@@ -36,6 +48,6 @@ In the fictional *Last Bus* example, four people discuss the plot against a base
 
 The three-attempt budget and the ten-post comparison are operating choices for this workflow. They do not establish statistical significance. The [evidence guide](docs/evidence.md) describes what can and cannot be inferred.
 
-This is an open architecture kit in Markdown and Mermaid. The detailed field guides and 24 acceptance scenarios are in Chinese. All examples are fictional. The production server, private records, artwork, credentials and live accounts are outside this repository.
+The root manifest and TypeScript sources form the installable plugin. The architecture, field guides and 24 reference acceptance scenarios are in Chinese. All examples are fictional. The production server, private records, artwork, credentials and live accounts are outside this repository.
 
 [MIT License](LICENSE) · FromNextWorld
