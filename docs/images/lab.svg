@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="524" viewBox="0 0 1120 524" role="img" aria-labelledby="title desc">
+<title id="title">认知实验室 · 可选实验流程</title>
+<desc id="desc">获批提案可以在工厂建单。交付后经终审和独立授权才能发布。发布回执、观测和基线用于检查本次假说，方法效果待验证。</desc>
+<rect width="1120" height="524" rx="18" fill="#F8FAFB"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="36" y="27" width="56" height="56" rx="13" fill="#A94C17" stroke="none" stroke-width="1.5"/>
+<path d="M56 39 H72 M60 40 V51 L48 70 H80 L68 51 V40 M55 60 H73" stroke="#FFFFFF" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="112" y="68" font-size="36" fill="#162F43" font-weight="700" text-anchor="start">认知实验室</text>
+<rect x="800" y="30" width="284" height="51" rx="12" fill="#FFF2E4" stroke="none" stroke-width="1.5"/>
+<text x="942" y="64" font-size="22" fill="#A94C17" font-weight="700" text-anchor="middle">可选实验  ·  效果待验证</text>
+<path d="M36 104 H1084" stroke="#C6D6D8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="36" y="130" width="306" height="135" rx="14" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="189" y="172" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">01   提出假说</text>
+<text x="189" y="211" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">写下异常、猜想和测试方法</text>
+<text x="189" y="241" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">事先约定指标与观察窗口</text>
+<rect x="407" y="130" width="306" height="135" rx="14" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="560" y="172" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">02   人工批准</text>
+<text x="560" y="211" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">确认要测试的具体版本</text>
+<text x="560" y="241" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">修改提案后需重新确认</text>
+<rect x="778" y="130" width="306" height="135" rx="14" fill="#162F43" stroke="#162F43" stroke-width="1.5"/>
+<text x="931" y="172" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">03   交给工厂</text>
+<text x="931" y="211" font-size="19" fill="#D6F0EC" font-weight="400" text-anchor="middle">同一获批版本只建一张单</text>
+<text x="931" y="241" font-size="19" fill="#D6F0EC" font-weight="400" text-anchor="middle">按普通工单验收并交付</text>
+<rect x="778" y="308" width="306" height="135" rx="14" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="931" y="350" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">04   终审与授权</text>
+<text x="931" y="389" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">复核作品包，单独授权发布</text>
+<text x="931" y="419" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">核对实际发布回执</text>
+<rect x="407" y="308" width="306" height="135" rx="14" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="560" y="350" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">05   核对观测</text>
+<text x="560" y="389" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">按事先约定与历史基线比较</text>
+<text x="560" y="419" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">缺数据时保持待核</text>
+<rect x="36" y="308" width="306" height="135" rx="14" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="189" y="350" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">06   记录结果</text>
+<text x="189" y="389" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">标明适用条件和证据缺口</text>
+<text x="189" y="419" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">补测需重新提交提案</text>
+<path d="M343 197 h52" stroke="#3B5361" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M405 197 L393.94 204 L393.94 190 Z" stroke="#3B5361" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#3B5361"/>
+<path d="M406 375 h-52" stroke="#3B5361" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M344 375 L355.06 368 L355.06 382 Z" stroke="#3B5361" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#3B5361"/>
+<path d="M714 197 h52" stroke="#3B5361" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M776 197 L764.94 204 L764.94 190 Z" stroke="#3B5361" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#3B5361"/>
+<path d="M777 375 h-52" stroke="#3B5361" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M715 375 L726.06 368 L726.06 382 Z" stroke="#3B5361" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#3B5361"/>
+<path d="M931 266 V297" stroke="#3B5361" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M931 306 L924 294.94 L938 294.94 Z" stroke="#3B5361" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#3B5361"/>
+<text x="560" y="492" font-size="21" fill="#A94C17" font-weight="700" text-anchor="middle">工单交付只说明作品已完成。一次观测达标，也不足以证明实验方法能带来稳定提升。</text>
+</g>
+</svg>
