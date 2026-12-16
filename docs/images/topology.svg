@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="852" viewBox="0 0 1120 852" role="img" aria-labelledby="title desc">
+<title id="title">工厂系统结构</title>
+<desc id="desc">个人工作台与项目流水线共用调度服务，保留权限边界。工位交接、资源匹配和数据落点相互独立。</desc>
+<rect width="1120" height="852" rx="18" fill="#F8FAFB"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="36" y="27" width="56" height="56" rx="13" fill="#006E60" stroke="none" stroke-width="1.5"/>
+<path d="M44 54 L64 44 L84 54 L64 64 Z M44 61 L64 71 L84 61 M44 47 L64 37 L84 47" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="112" y="68" font-size="36" fill="#162F43" font-weight="700" text-anchor="start">工厂系统结构</text>
+<text x="1080" y="63" font-size="23" fill="#006E60" font-weight="700" text-anchor="end">工作台、调度与数据</text>
+<path d="M36 104 H1084" stroke="#C6D6D8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="36" y="128" width="508" height="98" rx="13" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="290" y="166" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">个人工作台</text>
+<text x="290" y="200" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">想法、对标案例、独立工单与授权资产</text>
+<rect x="576" y="128" width="508" height="98" rx="13" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="830" y="166" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">项目流水线</text>
+<text x="830" y="200" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">源单、阶段任务与各自的权限范围</text>
+<path d="M290 228 v42" stroke="#006E60" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M290 280 L283 268.94 L297 268.94 Z" stroke="#006E60" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#006E60"/>
+<text x="307" y="261" font-size="18" fill="#006E60" font-weight="700" text-anchor="start">提交需求</text>
+<path d="M830 228 v42" stroke="#006E60" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M830 280 L823 268.94 L837 268.94 Z" stroke="#006E60" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#006E60"/>
+<text x="813" y="261" font-size="18" fill="#006E60" font-weight="700" text-anchor="end">核对来源后同步</text>
+<rect x="36" y="282" width="1048" height="126" rx="15" fill="#162F43" stroke="none" stroke-width="1.5"/>
+<text x="560" y="324" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle">共享工单服务</text>
+<path d="M296 346 V388 M560 346 V388 M824 346 V388" stroke="#456171" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="166" y="374" font-size="21" fill="#D6F0EC" font-weight="700" text-anchor="middle">权限与来源核验</text>
+<text x="429" y="374" font-size="21" fill="#D6F0EC" font-weight="700" text-anchor="middle">依赖与队列</text>
+<text x="692" y="374" font-size="21" fill="#D6F0EC" font-weight="700" text-anchor="middle">认领与占用期限</text>
+<text x="955" y="374" font-size="21" fill="#D6F0EC" font-weight="700" text-anchor="middle">交接与验收记录</text>
+<path d="M284 409 v60" stroke="#006E60" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M284 479 L277 467.94 L291 467.94 Z" stroke="#006E60" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#006E60"/>
+<path d="M296 480 v-61" stroke="#006E60" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M296 409 L303 420.06 L289 420.06 Z" stroke="#006E60" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#006E60"/>
+<text x="269" y="452" font-size="18" fill="#006E60" font-weight="700" text-anchor="end">派工</text>
+<text x="311" y="452" font-size="18" fill="#006E60" font-weight="700" text-anchor="start">产物与复验</text>
+<path d="M824 409 v60" stroke="#006E60" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M824 479 L817 467.94 L831 467.94 Z" stroke="#006E60" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#006E60"/>
+<path d="M836 480 v-61" stroke="#006E60" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M836 409 L843 420.06 L829 420.06 Z" stroke="#006E60" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#006E60"/>
+<text x="809" y="452" font-size="18" fill="#006E60" font-weight="700" text-anchor="end">登记成果</text>
+<text x="851" y="452" font-size="18" fill="#006E60" font-weight="700" text-anchor="start">按需复用</text>
+<rect x="36" y="481" width="508" height="151" rx="14" fill="#F0F5F7" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="290" y="520" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">执行工位</text>
+<text x="290" y="564" font-size="20" fill="#006E60" font-weight="700" text-anchor="middle">Gemini   /   Claude   /   Codex   /   DSH</text>
+<text x="290" y="605" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">按能力认领，切换工位时保留交接摘要</text>
+<rect x="576" y="481" width="508" height="151" rx="14" fill="#E6F3EE" stroke="#AED6C9" stroke-width="1.5"/>
+<text x="830" y="520" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">复用资源</text>
+<text x="830" y="564" font-size="20" fill="#006E60" font-weight="700" text-anchor="middle">资产索引　 /　 Skill 母库　 /　 工具库</text>
+<text x="830" y="605" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">按项目、版本、用途和授权范围匹配</text>
+<text x="36" y="695" font-size="23" fill="#162F43" font-weight="700" text-anchor="start">数据存放位置</text>
+<path d="M205 688 H1084" stroke="#C6D6D8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="36" y="723" width="247" height="98" rx="13" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="159.5" y="761" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">源单与阶段</text>
+<text x="159.5" y="795" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">工作台源文件</text>
+<rect x="303" y="723" width="247" height="98" rx="13" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="426.5" y="761" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">认领与运行记录</text>
+<text x="426.5" y="795" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">本地 SQLite 队列</text>
+<rect x="570" y="723" width="247" height="98" rx="13" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="693.5" y="761" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">视频、模型与工程</text>
+<text x="693.5" y="795" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">保留在项目原址</text>
+<rect x="837" y="723" width="247" height="98" rx="13" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="960.5" y="761" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">索引与 Skill</text>
+<text x="960.5" y="795" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">Git 版本管理</text>
+</g>
+</svg>
