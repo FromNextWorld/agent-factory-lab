@@ -1,8 +1,8 @@
-# Agent Factory · An Orca workbench
+# Agent Factory & Cognition Lab
 
-[中文](README.md) · [Installation](#install-the-chinese-language-orca-plugin) · [Factory architecture](docs/architecture.md) · [Standalone work order](examples/factory-order.md) · [Acceptance checks](docs/acceptance.md)
+[中文](README.md) · [Factory](#how-the-factory-runs) · [Cognition Lab](#cognition-lab) · [Installation](#install-the-chinese-language-orca-plugin) · [Architecture](docs/architecture.md) · [Acceptance checks](docs/acceptance.md)
 
-**The Factory runs day-to-day production, maintenance and asset reuse.** Teams can take a job from intake through rework and delivery without opening an experiment. The same plugin includes an optional Cognition Lab. Its effectiveness remains unproven.
+**One Orca workbench, two starting points.** Open a Factory work order when you know what to deliver. Start with the Cognition Lab when you want to test an idea. The Factory handles day-to-day production and reuse. The Lab records evidence for and against a hypothesis. Its impact on creative decisions remains unproven.
 
 ![Factory architecture. A personal workspace and project pipelines share a work order service, which coordinates execution stations and reusable resources.](docs/images/topology.png)
 
@@ -30,11 +30,13 @@ Use **Updates** to update. Export records for reference under **数据与权限*
 
 A repair can end here. [Walk through a standalone repair](examples/factory-order.md). A local SQLite queue stores frequent state changes. The asset index, tool catalog and shared Skills can be versioned independently of the original media.
 
-## Optional Cognition Lab · effectiveness unproven
+## Cognition Lab
 
 This experimental workflow can submit an approved proposal to the Factory. A delivered work order establishes which version was produced. Whether this method improves outcomes remains an open question. The synthetic example illustrates the mechanics only.
 
-[See how the lab connects to the Factory](docs/images/lab.png)
+![Cognition Lab. An approved hypothesis sends a work order to the Factory. The delivered version returns to the Lab for review, release authorization, observation and interpretation.](docs/images/lab.png)
+
+[Full-size diagram](docs/images/lab.png) · [How the Lab and Factory work together](docs/architecture.md#4-认知实验室架构) · [Worked example](examples/last-stop.md)
 
 The **Cognition Lab** records a surprising observation, proposes an explanation and tests the smallest thing that could disprove it. A person approves the experiment, reviews the final package and separately authorizes its release.
 
