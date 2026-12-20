@@ -1,0 +1,23 @@
+{
+  "tenant": "default",
+  "items": [
+    {
+      "id": "contrast",
+      "tenant": "default",
+      "kind": "skill",
+      "file": "skills/contrast/SKILL.md",
+      "description": "Check chart contrast",
+      "version": "v1",
+      "enabled": true
+    },
+    {
+      "id": "palette",
+      "tenant": "default",
+      "kind": "asset",
+      "file": "assets/palette.txt",
+      "description": "Chart colors",
+      "version": "v1",
+      "enabled": true
+    }
+  ]
+}

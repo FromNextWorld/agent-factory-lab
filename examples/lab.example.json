@@ -1,0 +1,9 @@
+{
+  "root": ".",
+  "tenants": ["default"],
+  "site": "https://example.invalid",
+  "targets": [
+    { "id": "studio", "path": "harnesses/studio/skills", "mode": "copy" },
+    { "id": "bench", "path": "harnesses/bench/skills", "mode": "link" }
+  ]
+}
