@@ -1,3 +1,4 @@
+import { practiceTeam } from './team'
 import { factory } from './factory'
 import { lab } from './lab'
 import { empty, type Proposal } from './model'
@@ -27,6 +28,7 @@ export const second: Proposal = {
 
 export function example() {
   const board = empty(true)
+  board.team = practiceTeam(Date.now())
   const id = lab(board, { kind: 'study', plan: bus })
   const version = 'H1 / T1 / v1'
   const by = '虚构评审'

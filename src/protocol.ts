@@ -1,8 +1,12 @@
+import type { TeamAction } from './team'
 import type { Board } from './model'
 import type { FactoryAction } from './factory'
 import type { LabAction } from './lab'
 
-export type Change = { area: 'factory'; action: FactoryAction } | { area: 'lab'; action: LabAction }
+export type Change =
+  | { area: 'factory'; action: FactoryAction }
+  | { area: 'lab'; action: LabAction }
+  | { area: 'team'; action: TeamAction }
 export type Target = { id: string; name: string; path: string; branch: string | null }
 export type Preview = { token: string; agent: string; target: Target; prompt: string }
 export type Result = { board: Board; focus: string }

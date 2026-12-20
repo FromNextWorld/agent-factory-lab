@@ -1,6 +1,7 @@
 import type { OrcaWorkerApi } from 'orca/worker'
 import { byId, empty, mark, requireThat, type Board } from './model'
 import { claimable, factory, handoff } from './factory'
+import { emptyTeam, updateTeam } from './team'
 import { lab } from './lab'
 import { example } from './example'
 import { agents, type Preview, type Target } from './protocol'
@@ -54,6 +55,10 @@ export default function activate(orca: OrcaWorkerApi) {
     serial(async () => {
       requireThat(Number.isSafeInteger(revision), '缺少当前工作台版本。')
       const board = await read(demo, revision)
+      if (change.area === 'team') {
+        board.team = updateTeam(board.team ?? emptyTeam(), change.action, Date.now())
+        return { board: await commit(board), focus: '' }
+      }
       const focus = change.area === 'factory' ? factory(board, change.action) : lab(board, change.action)
       return { board: await commit(board), focus }
     })

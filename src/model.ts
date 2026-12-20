@@ -1,8 +1,11 @@
+import type { Team } from './team'
+
 /** All facts for one local desk. The demo uses a separate storage key. */
 export type Board = {
   schema: 1
   demo: boolean
   revision: number
+  team?: Team
   orderSeq: number
   orders: Order[]
   studies: Study[]
