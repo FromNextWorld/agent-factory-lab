@@ -6,6 +6,7 @@ import {
   Collapsible,
   Heading,
   IconButton,
+  Link,
   List,
   ListItem,
   plugin,
@@ -15,6 +16,8 @@ import {
   set,
   Spinner,
   Stack,
+  Tab,
+  Tabs,
   Text
 } from 'orca'
 import { blocker } from './factory'
@@ -37,15 +40,20 @@ import {
   put,
   route,
   run,
+  saveSite,
   show,
   stale,
+  stamp,
   value
 } from './view'
+import { groupPage } from './group-panel'
 import { briefForm, orderPage } from './orders'
 import { planForm, studyPage } from './studies'
 export { setup } from './view'
 
-function orderRow(b: Board, j: Order, catalog = false) {
+function orderRow(b: Board, j: Order, catalog = false, recent = false) {
+  const event = recent && j.events[j.events.length - 1]
+  const activity = event ? ' · ' + stamp(event.at) + ' · ' + cut(event.text, 24) : ''
   const asset = j.final
   const status = blocker(b, j) ? '阻塞' : j.dispatch && !j.dispatch.terminal ? '待核派工' : j.stage
   return (
@@ -56,7 +64,7 @@ function orderRow(b: Board, j: Order, catalog = false) {
       description={
         catalog && asset
           ? cut(`${asset.version} · ${asset.skill || asset.pointer}`)
-          : `${status} · ${j.progress}% · ${j.owner || '未分配'}`
+          : `${status} · ${j.progress}% · ${j.owner || '未分配'}${activity}`
       }
       onPress={() => go('order', j.id)}
     />
@@ -75,121 +83,73 @@ function studyRow(b: Board, s: Study) {
   )
 }
 
-function createButtons() {
-  return (
-    <Row gap="sm" wrap>
-      <Button icon="add" tone="accent" variant="solid" onPress={() => show('new')}>
-        新建工单
-      </Button>
-      <Button icon="lightbulb" variant="outline" onPress={() => show('study')}>
-        提出假说
-      </Button>
-    </Row>
-  )
+function newOrder() {
+  return <Button icon="add" tone="accent" variant="solid" onPress={() => show('new')}>新建工单</Button>
 }
 
 function home(b: Board) {
-  const active = b.orders.filter((j) => !j.final)
-  const pending = b.studies.filter((s) => !s.archive)
-  const fresh = !b.orders.length && !b.studies.length
+  const active = b.orders.filter(j => !j.final)
+  const blocked = active.filter(j => blocker(b, j))
+  const fresh = !b.orders.length && !b.studies.length && !b.team && !b.site
+  const latest = (order: Order) => order.events[order.events.length - 1]?.at ?? 0
+  const recent = b.orders.slice().reverse().sort((a, b) => latest(b) - latest(a)).slice(0, 6)
   return (
     <Stack gap="md">
-      <Stack gap="sm">
-        <Heading>我的工作台</Heading>
-        {createButtons()}
-        {fresh && (
-          <Text muted size="sm">
-            维修、研究直接开单。想验证一个猜想，就从三行假说开始。
-          </Text>
-        )}
-      </Stack>
-      {fresh && (
-        <Box background="muted" padding="md" gap="sm" radius="md">
-          <Row wrap>
-            <Badge>虚构示例</Badge>
-            <Text weight="semibold">《末班车》</Text>
-          </Row>
-          <Text>4 人讨论，历史中位数 2.5。为什么还差 1 人？</Text>
-          {action('打开独立示例', () => load(true, true))}
-          <Text muted size="xs">
-            单独保存练习，禁用派工。
-          </Text>
-        </Box>
-      )}
-      {b.demo && (
-        <Callout tone="accent" title="《末班车》练习">
-          <Text>打开 H1 查看增量，或打开 W1 回看窄屏返工。可把本次人数从 4 改到 5，比较判断。</Text>
-        </Callout>
-      )}
-      <Separator />
-      <Stack gap="sm">
-        <Row justify="between" wrap>
-          <Heading level={2}>工厂</Heading>
-          {action(`全部工单 ${b.orders.length}`, () => go('orders'))}
+      <Box background="muted" padding="md" gap="sm" radius="md">
+        <Row wrap justify="between">
+          <Heading>在办 {active.length}</Heading>
+          {newOrder()}
         </Row>
-        {active.length > 0 && (
-          <Row gap="xs" wrap>
-            <Badge tone="accent">在办 {active.length}</Badge>
-            <Badge tone={active.some((j) => blocker(b, j)) ? 'warning' : 'neutral'}>
-              阻塞 {active.filter((j) => blocker(b, j)).length}
-            </Badge>
-            <Badge>待验 {active.filter((j) => j.stage === '待验收').length}</Badge>
-          </Row>
-        )}
-        {b.orders.length ? (
-          <List label="近期工单">
-            {(active.length ? active : b.orders)
-              .slice(-3)
-              .reverse()
-              .map((j) => orderRow(b, j))}
-          </List>
-        ) : (
-          <Text size="sm" muted>
-            建单后可手动认领、跟进进度和验收。
-          </Text>
-        )}
-      </Stack>
-      <Separator />
-      <Stack gap="sm">
-        <Row justify="between" wrap>
-          <Heading level={2}>认知实验室</Heading>
-          {action(`全部假说 ${b.studies.length}`, () => go('studies'))}
+        <Row gap="sm" wrap>
+          <Badge tone={blocked.length ? 'warning' : 'neutral'}>阻塞 {blocked.length}</Badge>
+          <Badge tone="accent">待验 {active.filter(j => j.stage === '待验收').length}</Badge>
+          <Badge>交付 {b.orders.length - active.length}</Badge>
         </Row>
-        {b.studies.length ? (
-          <List label="近期假说">
-            {(pending.length ? pending : b.studies)
-              .slice(-3)
-              .reverse()
-              .map((s) => studyRow(b, s))}
-          </List>
-        ) : (
-          <Text size="sm" muted>
-            批准具体版本后，再交给工厂制作。
-          </Text>
-        )}
-      </Stack>
-      <Separator />
+      </Box>
+      {!!recent.length ? (
+        <List label="最近更新的工单">{recent.map(j => orderRow(b, j, false, true))}</List>
+      ) : (
+        <Text size="sm" muted>先写目标和验收条件。保存后可以认领、交接、登记进度和验收。</Text>
+      )}
       <Row wrap>
+        {action(`全部工单 ${b.orders.length}`, () => go('orders'))}
         {action('资产与 Skill', () => go('assets'))}
-        {!fresh && !b.demo && action('《末班车》示例', () => load(true, true))}
-        {b.demo && action('重置示例', () => show('reset'))}
       </Row>
+      <Separator />
+      {b.demo ? (
+        <Callout tone="accent" title="《末班车》练习">
+          <Text>打开 W1 回看返工。切到「选题实验」复算 H1，或在「机器人分组」检查 5 条演练来件。</Text>
+          {action('重置示例', () => show('reset'))}
+        </Callout>
+      ) : (
+        <Stack gap="sm">
+          {fresh && <Text size="sm">还没想好怎么开始？用虚构短片《末班车》练习返工、分组和实验复算。</Text>}
+          {action('打开独立示例', () => load(true, true))}
+          {b.site && <Link href={b.site}>外部站点 · {b.site}</Link>}
+          {action('配置外部站点', () => show('site'))}
+        </Stack>
+      )}
       <Collapsible title="数据与权限">
         <Stack gap="sm">
-          <Text>
-            当前 Orca 主机的所有工作区共用本插件记录。只保存文本与指针，勿填密码、密钥或互动明细。
-          </Text>
-          <Text>
-            只有主动派工才读取工作区。启动智能体可能消耗额度。终审和授权只作人工记录，不会发布。
-          </Text>
-          <Text muted size="xs">
-            可导出此工作台的完整 JSON 供离线查阅，含工作区路径等内容，请妥善保管。
-          </Text>
+          <Text>同一主机的工作区共用本地记录。只登记代号、汇总和文件指针，请勿填写秘密或互动原文。</Text>
+          <Text>默认仅使用插件存储。交接、审批、回执和提醒由人登记。不会自动访问外部站点或发布。</Text>
+          <Text muted size="xs">导出文件含全部记录和指针，请妥善保管。</Text>
           {action('导出当前记录', () =>
             download(b.demo ? 'example.json' : 'factory-lab.json', JSON.stringify(b, null, 2))
           )}
         </Stack>
       </Collapsible>
+    </Stack>
+  )
+}
+
+function siteForm(b: Board) {
+  return (
+    <Stack gap="md">
+      <Heading>外部站点</Heading>
+      <Text>可选。只在「最近执行」显示跳转链接。留空保存可移除。请使用可信的 HTTPS 地址。</Text>
+      {input('site', '站点地址', 'https://example.invalid', b.site, 240)}
+      {primary('保存站点', () => saveSite(value('site', b.site)))}
     </Stack>
   )
 }
@@ -200,18 +160,22 @@ function index(b: Board) {
   const assets = page === 'assets'
   const term = value('term').trim().toLowerCase()
   const matches = (item: Order | Study) => JSON.stringify(item).toLowerCase().includes(term)
+  const pending = studies ? b.studies.filter(s => phase(s, b) === '待复盘').length : 0
   const orders = b.orders.filter((j) => (!assets || j.final) && matches(j)).reverse()
   const cases = b.studies.filter(matches).reverse()
   const length = studies ? cases.length : orders.length
   const start = Math.min(Number(value('start')), Math.max(0, Math.floor((length - 1) / 10) * 10))
   return (
     <Stack gap="md">
-      <Heading>{assets ? '资产与 Skill' : studies ? '全部假说' : '全部工单'}</Heading>
+      <Heading>{assets ? '资产与 Skill' : studies ? `假说 ${b.studies.length} · 待复盘 ${pending}` : '全部工单'}</Heading>
       {assets ? (
         <Text muted>打开来源工单查看定稿、复用范围和纠偏。新单在「登记复用」里关联它。</Text>
-      ) : (
-        createButtons()
-      )}
+      ) : studies ? (
+        <Stack gap="sm">
+          <Text muted size="sm">记录异常、猜想与最小探针。先锁定增量，再观察独立样本。同一猜想最多三针。</Text>
+          {primary('提出假说', () => show('study'))}
+        </Stack>
+      ) : newOrder()}
       {input('term', '检索记录', assets ? '版本、位置或纠偏经验' : '编号、内容或阶段')}
       {!length ? (
         <Text muted>暂无匹配记录。</Text>
@@ -255,6 +219,7 @@ function body(b: Board) {
         )}
       </Stack>
     )
+  if (f === 'site' && !b.demo) return siteForm(b)
   if (f === 'new') return briefForm(b)
   if (f === 'study') return planForm()
   const job = b.orders.find((j) => j.id === id)
@@ -262,20 +227,25 @@ function body(b: Board) {
   if (page === 'order' && job) return orderPage(b, job)
   if (page === 'study' && study) return studyPage(b, study)
   if (page === 'orders' || page === 'studies' || page === 'assets') return index(b)
+  if (teamPages.includes(page)) return groupPage(b)
   return home(b)
 }
+
+const teamPages = ['groups', 'peer', 'section', 'memberships', 'quota']
 
 export default function Panel() {
   const b = read(desk)
   const editing = read(form)
+  const page = read(route).page
   const message = read(error)
+  const selected = teamPages.includes(page) ? 'groups' : page === 'study' || page === 'studies' ? 'studies' : 'home'
+  const locked = !!editing || read(busy)
+  const back = () => go(selected)
   return (
     <Stack gap="md">
       <Row gap="xs" justify="between" wrap>
-        {editing ? (
-          action('取消', () => show())
-        ) : read(route).page !== 'home' ? (
-          action('返回工作台', () => go())
+        {editing ? action('取消', () => show()) : page !== selected ? (
+          action(selected === 'groups' ? '返回分组' : selected === 'studies' ? '返回实验' : '返回工作台', back)
         ) : (
           <Badge tone={b?.demo ? 'warning' : 'neutral'}>{b?.demo ? '虚构示例' : '本机 · 手填'}</Badge>
         )}
@@ -289,21 +259,29 @@ export default function Panel() {
           />
         </Row>
       </Row>
-      {b?.demo && (editing || read(route).page !== 'home') && (
-        <Badge tone="warning">虚构演练 · 不派工</Badge>
-      )}
-      {message && (
-        <Callout tone="warning" title="操作未确认">
-          <Text>{message}</Text>
-        </Callout>
-      )}
+      {b?.demo && (editing || page !== selected) && <Badge tone="warning">虚构演练 · 不派工</Badge>}
+      {message && <Callout tone="warning" title="操作未确认"><Text>{message}</Text></Callout>}
       {read(stale) && !read(busy) && (
         <Callout tone="warning" title="工作台有更新">
           <Text>请先保留未保存的输入，再刷新核对。</Text>
         </Callout>
       )}
       {read(busy) && <Spinner label="正在核对记录" />}
-      {b && body(b)}
+      {b && (
+        <Tabs label="工作台" value={selected} onChange={tab => {
+          if (!locked && (tab === 'home' || tab === 'groups' || tab === 'studies')) go(tab)
+        }}>
+          <Tab value="home" label="最近执行" disabled={locked && selected !== 'home'}>
+            {selected === 'home' && body(b)}
+          </Tab>
+          <Tab value="groups" label="机器人分组" disabled={locked && selected !== 'groups'}>
+            {selected === 'groups' && body(b)}
+          </Tab>
+          <Tab value="studies" label="选题实验" disabled={locked && selected !== 'studies'}>
+            {selected === 'studies' && body(b)}
+          </Tab>
+        </Tabs>
+      )}
     </Stack>
   )
 }

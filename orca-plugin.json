@@ -2,12 +2,16 @@
   "manifestVersion": 2,
   "id": "agent-factory-lab",
   "name": "工厂与认知实验室",
-  "version": "0.1.0",
-  "description": "在侧栏建单、交接、验收。让每版假说连回交付物和可复算的观察记录。",
-  "author": { "name": "FromNextWorld" },
+  "version": "0.2.0",
+  "description": "一个右侧栏工作台，查看最近执行、机器人分组和选题实验。记录保存在本机。",
+  "author": {
+    "name": "FromNextWorld"
+  },
   "repository": "https://github.com/FromNextWorld/agent-factory-lab",
   "license": "MIT",
-  "engines": { "orca": ">=1.4.311" },
+  "engines": {
+    "orca": ">=1.4.311"
+  },
   "execution": "trusted-worker",
   "pluginApi": 1,
   "main": "src/worker.ts",
@@ -23,8 +27,8 @@
     ]
   },
   "capabilities": [
-    { "kind": "storage:own" },
-    { "kind": "workspace:read" },
-    { "kind": "agent:launch" }
+    {
+      "kind": "storage:own"
+    }
   ]
 }

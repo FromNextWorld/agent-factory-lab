@@ -11,7 +11,8 @@ import {
 import * as panel from './panel'
 import * as main from './worker'
 import { bus } from './example'
-import type { Board } from './model'
+import { empty, type Board } from './model'
+import { addOrder } from './factory'
 
 let view: TestPanel
 let worker: TestWorker
@@ -62,6 +63,12 @@ const click = async (text: string | RegExp) => {
 }
 const fill = (label: string, text: string) => view.type({ label }, text, { replace: true })
 
+async function tab(value: 'home' | 'groups' | 'studies') {
+  await view.select({ type: 'Tabs', label: '工作台' }, value)
+  clean()
+  assert.equal(view.valueOf({ type: 'Tabs' }), value)
+}
+
 async function create() {
   await click('新建工单')
   await fill('目标', '修播放器')
@@ -89,7 +96,7 @@ async function deliver(lab: boolean) {
 
 test('fresh install → independent order → rework → durable delivery and manual handoff', async () => {
   await open()
-  assert.ok(view.find({ text: '提出假说' }))
+  assert.equal(view.valueOf({ type: 'Tabs' }), 'home')
   assert.deepEqual(view.host.data().storage, {})
   await create()
   await click('编辑工单')
@@ -133,6 +140,7 @@ test('fresh install → independent order → rework → durable delivery and ma
 
 test('hypothesis → revised version → unique child → review, consent and receipt → manual evidence → archive', async () => {
   await open('dark')
+  await tab('studies')
   await click('提出假说')
   await fill('现实异常', bus.observation)
   await fill('反共识猜想', bus.claim)
@@ -206,16 +214,19 @@ test('hypothesis → revised version → unique child → review, consent and re
 test('demo can be changed, reopened and reset separately, with no launch control', async () => {
   await open()
   await click('打开独立示例')
+  await tab('studies')
   await view.press({ type: 'ListItem', label: /H1/ })
   await click('修正手填观测')
   await fill('本次人数', '5')
   await click('保存并复算')
   assert.ok(view.find({ text: '达标即止' }))
   await reopen()
-  await click('返回工作台')
+  await click('返回实验')
+  await tab('home')
   await click('重置示例')
   await view.toggle({ label: /清除所有演练/ })
   await click('恢复虚构示例')
+  await tab('studies')
   await view.press({ type: 'ListItem', label: /H1/ })
   assert.ok(view.find({ text: '未达标，可补测' }))
   await click('提出补测')
@@ -238,15 +249,15 @@ test('demo can be changed, reopened and reset separately, with no launch control
 test('unavailable launch capability leaves the manual handoff available', async () => {
   await open('light', mockHost({ capabilities: ['storage:own'] }))
   await create()
-  await view.press({ text: '派给智能体' })
-  assert.ok(view.find({ text: '改用手工交接' }))
-  await click('改用手工交接')
+  assert.equal(view.find({ text: '派给智能体' }), null)
+  await click('交接摘要')
+  assert.equal(view.host.callsOf('workspace.list').length, 0)
   assert.ok(String(view.valueOf({ label: '交接摘要' })).includes('修播放器'))
   assert.equal(view.host.callsOf('agent.launch').length, 0)
 })
 
 test('launch only from explicit selection, immutable preview and confirmation (mock host)', async () => {
-  await open()
+  await open('light', mockHost({ results, capabilities: ['storage:own', 'workspace:read', 'agent:launch'] }))
   await create()
   const host = view.host
   assert.deepEqual(host.callsOf('workspace.list'), [])
@@ -268,4 +279,119 @@ test('launch only from explicit selection, immutable preview and confirmation (m
   await click('确认智能体已接单')
   assert.equal(board().orders[0].owner, 'codex')
   assert.equal(host.callsOf('agent.launch').length, 1)
+})
+
+test('all three tabs share one local desk and the selected page survives restart', async () => {
+  await open()
+  assert.equal(view.findAll({ type: 'Tabs' }).length, 1)
+  assert.equal(view.find({ type: 'Link' }), null)
+  await tab('groups')
+  assert.ok(view.find({ text: '人工 0 · 机器人 0' }))
+  await click('新建分组')
+  await fill('分组名称', '形状组')
+  await click('保存分组')
+  await click('新增工位')
+  await fill('工位代号', '三角形')
+  await click('添加工位')
+  await view.press({ type: 'ListItem', label: /三角形/ })
+  await view.select({ label: '所在分组' }, 'g1')
+  await click('移动工位')
+  assert.deepEqual(board().team?.state.layout.groups[0].ids, ['p1'])
+  await view.press({ type: 'ListItem', label: /三角形/ })
+  await view.select({ label: '来件类别' }, 'question')
+  await fill('来件编号', 'A1')
+  await click('登记来件')
+  await reopen()
+  assert.equal(view.valueOf({ type: 'Tabs' }), 'groups')
+  assert.ok(view.find({ text: '本周人工 0 · 机器人 1' }))
+  await fill('来件编号', 'A1')
+  await click('撤回该编号')
+  assert.equal(board().team?.arrivals.length, 0)
+  await click('返回分组')
+  await click('撤销布局')
+  assert.deepEqual(board().team?.state.layout.groups[1].ids, ['p1'])
+  await tab('studies')
+  assert.ok(view.find({ text: '提出假说' }))
+  await tab('home')
+  await create()
+  assert.equal(view.find({ text: '派给智能体' }), null)
+  assert.equal(view.host.callsOf('workspace.list').length, 0)
+  assert.equal(view.host.callsOf('agent.launch').length, 0)
+})
+
+test('membership and quota forms round-trip and update only the selected desk', async () => {
+  await open('dark')
+  await tab('groups')
+  await click('会员提醒 · 0')
+  await click('新增提醒')
+  await fill('会员代号', '圆形卡')
+  await fill('到期日', '2028-01-31')
+  await click('保存提醒')
+  await click('顺延一个月')
+  assert.equal(board().team?.memberships[0].due, '2028-02-29')
+  await click('归档')
+  await click('恢复记录')
+  await click('返回分组')
+  await click('额度节奏 · 0')
+  await click('新增采样')
+  await fill('额度代号', '沙漏')
+  await fill('已用百分比', '60')
+  await fill('距离重置的分钟数', '150')
+  await click('保存采样')
+  assert.ok(view.find({ text: /期末预测 120.0%/ }))
+  await click('移除采样')
+  assert.equal(board().team?.samples.length, 0)
+  assert.equal(view.host.data().storage['practice.v1'], undefined)
+})
+
+test('practice groups and experiments stay isolated from local settings', async () => {
+  await open()
+  await click('配置外部站点')
+  await fill('站点地址', 'https://example.invalid')
+  await click('保存站点')
+  assert.equal(board().site, 'https://example.invalid/')
+  assert.ok(view.find({ type: 'Link' }))
+  await click('打开独立示例')
+  assert.equal(view.find({ type: 'Link' }), null)
+  await tab('groups')
+  assert.ok(view.find({ text: '人工 2 · 机器人 3' }))
+  assert.ok(view.find({ text: '本组人工 2 · 机器人 3' }))
+  await tab('studies')
+  await view.press({ type: 'ListItem', label: /H1/ })
+  assert.ok(view.find({ text: /多人信号/ }))
+  await click('退出演练')
+  await click('配置外部站点')
+  await fill('站点地址', '')
+  await click('保存站点')
+  assert.equal(view.find({ type: 'Link' }), null)
+  assert.equal(view.host.callsOf('shell.openExternal').length, 0)
+})
+
+test('recent activity follows the last event and keeps the complete index reachable', async () => {
+  const data = empty()
+  for (let i = 0; i < 8; i++) {
+    addOrder(data, { goal: '图形 ' + i, scope: '演练', criteria: '可读', prerequisite: '' })
+    data.orders[i].events[0].at = 1000 + i
+  }
+  data.orders[0].events.push({ text: '调整配色', at: 2000 })
+  await open('light', mockHost({ storage: { 'desk.v1': JSON.parse(JSON.stringify(data)) } }))
+  const items = view.findAll({ type: 'ListItem' })
+  assert.equal(items.length, 6)
+  assert.ok(JSON.stringify(items[0]).includes('图形 0'))
+  await click('全部工单 8')
+  assert.equal(view.findAll({ type: 'ListItem' }).length, 8)
+})
+
+test('moving a paired lead updates the subtotals without changing arrivals', async () => {
+  await open()
+  await click('打开独立示例')
+  await tab('groups')
+  await view.press({ type: 'ListItem', label: /纸船 01/ })
+  await view.select({ label: '所在分组' }, 'inbox')
+  await click('移动工位')
+  assert.ok(view.find({ text: '未分组 · 3' }))
+  assert.ok(view.find({ text: '本组人工 2 · 机器人 3' }))
+  await click('撤销布局')
+  assert.ok(view.find({ text: '拼图小组 · 2' }))
+  assert.equal(board(), undefined)
 })

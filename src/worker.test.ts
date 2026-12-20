@@ -4,6 +4,8 @@ import { bus, example } from './example'
 import type { Board } from './model'
 import type { Change } from './protocol'
 
+// Explicit grants exercise optional host integration in a test double only.
+const grants = () => ['storage:own', 'workspace:read', 'agent:launch']
 const workspace = {
   id: 'one',
   kind: 'worktree',
@@ -105,7 +107,7 @@ test('manual desk still works without workspace and launch capabilities', async 
 })
 
 test('preview rejects remote targets and unknown agents. Changing target, stale card or absent consent prevents launch', async () => {
-  const host = mockHost({ results })
+  const host = mockHost({ results, capabilities: grants() })
   const w = await mountWorker(main, { host })
   await write(w, 0, create)
   assert.equal((await w.request('dispatch.targets')).targets.length, 1)
@@ -125,7 +127,7 @@ test('preview rejects remote targets and unknown agents. Changing target, stale 
 })
 
 test('even parallel confirmations can only dispatch once and after a durable reservation', async () => {
-  const host = mockHost({ results })
+  const host = mockHost({ results, capabilities: grants() })
   const w = await mountWorker(main, { host })
   await write(w, 0, create)
   const { token } = await w.request('dispatch.preview', target)
@@ -142,7 +144,7 @@ test('even parallel confirmations can only dispatch once and after a durable res
   assert.equal(reserved.orders[0].dispatch?.agent, 'codex')
   assert.equal(reserved.orders[0].owner, '')
   await w.deactivate()
-  const restored = await mountWorker(main, { host: mockHost({ storage: storage(reserved), results }) })
+  const restored = await mountWorker(main, { host: mockHost({ storage: storage(reserved), results, capabilities: grants() }) })
   await assert.rejects(restored.request('dispatch.preview', { ...target, revision: reserved.revision }))
   await assert.rejects(write(restored, reserved.revision, claim))
   assert.deepEqual(restored.host.callsOf('agent.launch'), [])
@@ -151,6 +153,7 @@ test('even parallel confirmations can only dispatch once and after a durable res
 
 test('no fake owner or automatic retry on a lost launch receipt', async () => {
   const host = mockHost({
+    capabilities: grants(),
     results: {
       ...results,
       'agent.launch': () => {
@@ -170,4 +173,24 @@ test('no fake owner or automatic retry on a lost launch receipt', async () => {
   await write(w, board.revision + 1, claim)
   assert.equal(host.callsOf('agent.launch').length, 1)
   await w.deactivate()
+})
+
+test('default manifest exposes no dispatch and rejects invalid site settings without writes', async () => {
+  const host = mockHost()
+  const w = await mountWorker(main, { host })
+  try {
+    assert.equal((await w.request('desk.features')).dispatch, false)
+    for (const site of ['invalid', 'https://example.invalid?view=1', 'https://example.invalid#part']) {
+      await assert.rejects(write(w, 0, { area: 'settings', site }))
+    }
+    await assert.rejects(w.request('desk.write', {
+      demo: true, revision: 0, change: { area: 'settings', site: 'https://example.invalid' }
+    }))
+    await assert.rejects(w.request('dispatch.targets'))
+    assert.equal(host.callsOf('storage.set').length, 0)
+    assert.equal(host.callsOf('workspace.list').length, 0)
+    assert.equal(host.callsOf('agent.launch').length, 0)
+  } finally {
+    await w.deactivate()
+  }
 })

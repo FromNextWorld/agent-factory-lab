@@ -22,6 +22,7 @@ import {
   choice,
   cut,
   detail,
+  dispatchEnabled,
   form,
   go,
   input,
@@ -290,9 +291,9 @@ function next(b: Board, j: Order) {
         {input('owner', '负责人', '手工认领人或工位名', '', 64)}
         <Row wrap>
           {primary('认领工单', () => saveJob({ kind: 'claim', id, owner: value('owner') }))}
-          {!b.demo && action('派给智能体', targets)}
+          {!b.demo && read(dispatchEnabled) && action('派给智能体', targets)}
         </Row>
-        {!b.demo && (
+        {!b.demo && read(dispatchEnabled) && (
           <Text muted size="xs">
             派工会先读取工作区供选择。预览并确认后才启动。
           </Text>

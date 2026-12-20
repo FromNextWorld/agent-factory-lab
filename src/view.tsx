@@ -17,9 +17,11 @@ import {
 import type { Board } from './model'
 import type { FactoryAction } from './factory'
 import type { LabAction } from './lab'
+import type { TeamAction } from './team'
 import type { Change, Preview, Result, Target } from './protocol'
 
-type Page = 'home' | 'orders' | 'studies' | 'assets' | 'order' | 'study'
+export type Page = 'home' | 'orders' | 'studies' | 'assets' | 'order' | 'study'
+  | 'groups' | 'peer' | 'section' | 'memberships' | 'quota'
 type Route = { demo: boolean; page: Page; id: string }
 type Form =
   | ''
@@ -45,9 +47,15 @@ type Form =
   | 'reset'
   | 'history'
   | 'versions'
+  | 'newPeer'
+  | 'newSection'
+  | 'member'
+  | 'sample'
+  | 'site'
 
 export const route = atom<Route>('location', { demo: false, page: 'home', id: '' }, { persist: 'plugin' })
 export const desk = atom<Board | null>(null)
+export const dispatchEnabled = atom(false)
 export const busy = atom(false)
 export const error = atom('')
 export const stale = atom(false)
@@ -93,6 +101,7 @@ export async function run(fn: () => Promise<void>) {
 export function load(demo: boolean, home = false) {
   return run(async () => {
     const board = await plugin.request('desk.read', { demo })
+    set(dispatchEnabled, !demo && (await plugin.request('desk.features')).dispatch)
     set(desk, board)
     set(stale, false)
     if (home) go()
@@ -123,6 +132,16 @@ function write(change: Change) {
   })
 }
 export const saveJob = (action: FactoryAction) => write({ area: 'factory', action })
+export const saveSite = (site: string) => write({ area: 'settings', site })
+export function saveTeam(action: TeamAction, page = read(route).page, id = read(route).id) {
+  return run(async () => {
+    const { demo, revision } = read(desk)!
+    const result = await plugin.request('desk.write', { demo, revision, change: { area: 'team', action } })
+    set(desk, result.board)
+    set(stale, false)
+    go(page, id)
+  })
+}
 export const saveStudy = (action: LabAction) => write({ area: 'lab', action })
 
 export function download(name: string, data: string) {

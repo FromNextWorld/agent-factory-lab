@@ -6,6 +6,7 @@ export type Board = {
   demo: boolean
   revision: number
   team?: Team
+  site?: string
   orderSeq: number
   orders: Order[]
   studies: Study[]

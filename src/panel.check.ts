@@ -18,6 +18,11 @@ factory(work, { kind: 'progress', id, percent: 65, update: '已调整路线图�
 
 export default defineCheck({
   empty: {},
+  groups: { persisted: { plugin: { location: { demo: true, page: 'groups', id: '' } } } },
+  profile: { persisted: { plugin: { location: { demo: true, page: 'peer', id: 'p1' } } } },
+  memberships: { persisted: { plugin: { location: { demo: true, page: 'memberships', id: '' } } } },
+  quota: { persisted: { plugin: { location: { demo: true, page: 'quota', id: '' } } } },
+  studies: { persisted: { plugin: { location: { demo: true, page: 'studies', id: '' } } } },
   practice: { persisted: { plugin: { location: { demo: true, page: 'home', id: '' } } } },
   active: {
     storage: { 'desk.v1': work },

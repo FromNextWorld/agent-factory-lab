@@ -1,5 +1,5 @@
 import type { OrcaWorkerApi } from 'orca/worker'
-import { byId, empty, mark, requireThat, type Board } from './model'
+import { byId, empty, field, mark, requireThat, type Board } from './model'
 import { claimable, factory, handoff } from './factory'
 import { emptyTeam, updateTeam } from './team'
 import { lab } from './lab'
@@ -50,15 +50,33 @@ export default function activate(orca: OrcaWorkerApi) {
     return saved
   }
 
+  // The distributed manifest grants storage only. Never probe the directory to discover access.
+  const canDispatch = () =>
+    ['workspace:read', 'agent:launch'].every(c => orca.grantedCapabilities.includes(c)) &&
+    orca.host.has('workspace.list') && orca.host.has('agent.launch')
+  orca.panels.handle('desk.features', () => ({ dispatch: canDispatch() }))
   orca.panels.handle('desk.read', ({ demo }) => serial(() => read(demo)))
   orca.panels.handle('desk.write', ({ demo, revision, change }) =>
     serial(async () => {
       requireThat(Number.isSafeInteger(revision), '缺少当前工作台版本。')
       const board = await read(demo, revision)
+      if (change.area === 'settings') {
+        requireThat(!demo, '演练不连接外部站点。')
+        const site = field(change.site, '站点', 240, true)
+        if (site) {
+          let url: URL
+          try { url = new URL(site) } catch { throw new Error('请输入完整的 HTTPS 地址。') }
+          requireThat(url.protocol === 'https:' && !url.username && !url.password &&
+            !url.search && !url.hash && !/\s/.test(site), '只支持无登录信息、参数和片段的 HTTPS 地址。')
+          board.site = url.href
+        } else delete board.site
+        return { board: await commit(board), focus: '' }
+      }
       if (change.area === 'team') {
         board.team = updateTeam(board.team ?? emptyTeam(), change.action, Date.now())
         return { board: await commit(board), focus: '' }
       }
+      requireThat(change.area === 'factory' || change.area === 'lab', '未知工作台操作。')
       const focus = change.area === 'factory' ? factory(board, change.action) : lab(board, change.action)
       return { board: await commit(board), focus }
     })
@@ -74,9 +92,7 @@ export default function activate(orca: OrcaWorkerApi) {
   // The panel cannot supply a command, a prompt or an arbitrary agent name.
   async function list() {
     requireThat(
-      orca.host.has('workspace.list') &&
-        orca.host.has('agent.launch') &&
-        ['workspace:read', 'agent:launch'].every((c) => orca.grantedCapabilities.includes(c)),
+      canDispatch(),
       '当前 Orca 缺少派工能力或权限，请用手工交接。'
     )
     const { workspaces, truncated } = await orca.host.call('workspace.list')

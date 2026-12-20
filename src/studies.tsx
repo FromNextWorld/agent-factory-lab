@@ -127,6 +127,7 @@ function verdict(r: Round, s: Study) {
         {v.current} − {v.median} = {v.delta} 人
       </Heading>
       <Text size="sm">本次人数减同号中位数，预设增量 {p.lift} 人。</Text>
+      <Text size="sm">独立外部样本 · {v.current === 0 ? '未观察到' : v.current < 3 ? '个别信号' : '多人信号'}</Text>
       {r === last(s.rounds) && <Text weight="medium">{decision(s)}</Text>}
     </Box>
   )
@@ -152,7 +153,7 @@ function measurement(r: Round, s: Study) {
       {input('source', '证据来源', '完整导出、窗口与核验记录的指针', old?.source, 320, 2)}
       {check(
         'complete',
-        '我已核对同号样本、作品、窗口和来源完整性。已按外部账号去重，排除作者。',
+        '我已核对同号样本、作品、窗口和来源完整性。已按独立参与者去重，排除内部、受托和自动互动。',
         old?.complete
       )}
       {primary('保存并复算', () =>
