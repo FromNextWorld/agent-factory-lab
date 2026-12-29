@@ -1,0 +1,9 @@
+{
+  "name": "每日行业简报（示例产线）",
+  "short": "行业简报",
+  "schedule": { "times": ["09:30", "18:30"] },
+  "machines": ["local"],
+  "timeout_sec": 120,
+  "enabled": true,
+  "model": { "max_calls": 6, "max_tokens": 24000 }
+}

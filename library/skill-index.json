@@ -1,0 +1,17 @@
+{
+  "groups": [
+    {
+      "name": "内容发前质检与数据闭环",
+      "skills": {
+        "prepublish-video-rubric": "视频发前四维体检与 48h 对账"
+      }
+    },
+    {
+      "name": "界面与自动化护栏",
+      "skills": {
+        "narrow-screen-check": "窄屏零溢出验收清单",
+        "browser-auto-mute": "自动化浏览器强制静音护栏"
+      }
+    }
+  ]
+}

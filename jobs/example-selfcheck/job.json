@@ -1,0 +1,8 @@
+{
+  "name": "示例 · 任务定义自检",
+  "short": "自检",
+  "schedule": { "times": ["09:00"] },
+  "machines": ["local"],
+  "timeout_sec": 60,
+  "enabled": true
+}

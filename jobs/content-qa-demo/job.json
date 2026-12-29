@@ -1,0 +1,9 @@
+{
+  "name": "成品质量与资源巡检（示例产线）",
+  "short": "质量巡检",
+  "schedule": { "times": ["12:00", "21:00"] },
+  "machines": ["local"],
+  "timeout_sec": 120,
+  "enabled": true,
+  "model": { "max_calls": 4, "max_tokens": 16000 }
+}

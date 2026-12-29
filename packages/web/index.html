@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#125b50"><title>Agent Factory · 多 Agent 可视化生产工厂 v1.0.0</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/floor.css"><link rel="stylesheet" href="/library.css"><link rel="stylesheet" href="/report.css"><link rel="stylesheet" href="/video-score.css">
+<script defer src="/metrics.js"></script><script defer src="/glyphs.js"></script><script defer src="/markdown.js"></script><script defer src="/scene.js"></script><script defer src="/report.js"></script><script defer src="/app.js"></script><script defer src="/inbox.js"></script><script defer src="/floor.js"></script><script defer src="/overview.js"></script><script defer src="/video-score.js"></script><script defer src="/analytics.js"></script><script defer src="/showcase.js"></script><script defer src="/schedules.js"></script><script defer src="/progress.js"></script><script defer src="/skills.js"></script><script defer src="/assets.js"></script></head>
+<body><main>
+<header class="top"><img src="/icon.svg" alt=""><div><h1>Agent Factory</h1><small>v1.0.0 · 独立可视化车间 · SQLite + Pi RPC</small></div><nav aria-label="工作区" hidden><button id="floorTab" data-glyph="factory" aria-pressed="true"><span>车间</span></button><button id="jobsTab" data-glyph="send" aria-pressed="false"><span>派活</span></button><button id="dataTab" data-glyph="chart" aria-pressed="false"><span>数据</span></button><button id="showcaseTab" data-glyph="film" aria-pressed="false"><span>案例与打分</span></button><button id="schedulesTab" data-glyph="clock" aria-pressed="false"><span>排班</span></button><button id="progressTab" data-glyph="plan" aria-pressed="false"><span>进度</span></button><button id="skillsTab" data-glyph="book" aria-pressed="false"><span>Skill</span></button><button id="assetsTab" data-glyph="box" aria-pressed="false"><span>资产</span></button></nav><button id="inboxBtn" type="button" data-glyph="bell" aria-haspopup="dialog" aria-expanded="false"><span>提醒</span><em id="inboxCount" hidden>0</em></button><span id="link">连接中</span></header>
+<div id="boot" role="status"><b>正在连接 Agent Factory…</b><span>请确认服务进程正在运行。</span><a href="">重新连接</a></div>
+<div id="notice" role="status"></div>
+<section id="floor" aria-label="可视化车间"></section>
+<div id="jobs" hidden>
+<section id="quotaPanel" aria-label="各家 Harness 用量快慢"></section>
+<section id="recentPanel" aria-label="跨节点最近任务"></section>
+<section id="pools" aria-label="模型路由与健康状态"></section>
+<div class="layout"><aside>
+<form id="dispatch" autocomplete="off">
+<h2>一句话派活</h2>
+<p id="handed" role="status" hidden></p>
+<label>任务描述<textarea name="prompt" rows="4" required maxlength="12000" placeholder="生成一份项目简报，保存为 brief.md"></textarea></label>
+<fieldset><legend>使用模型档位</legend>
+<label><input type="radio" name="tier" value="auto" checked>自动 · 默认主力 (__MODEL_MAIN__)</label>
+<label><input type="radio" name="tier" value="light">轻量 · __MODEL_LIGHT__（巡检/整理）</label>
+<label><input type="radio" name="tier" value="main">主力 · __MODEL_MAIN__（代码/脚本）</label>
+<label><input type="radio" name="tier" value="heavy">攻坚 · __MODEL_HEAVY__（仅高难手动选）</label></fieldset>
+<details class="advanced"><summary>高级选项</summary>
+<label>工作目录（相对路径）<input name="cwd" value="work" required maxlength="160"></label>
+<label>沙箱验收命令 <small>可选，exit 0 放行</small><input name="verify_cmd" placeholder="test -s brief.md"></label>
+</details>
+<button class="primary" disabled id="submit">提交任务</button><div role="alert" id="error"></div>
+</form></aside>
+<section id="board" aria-label="任务列表"></section></div>
+</div>
+<section id="account" hidden><div class="row topline"><div><h2>多平台数据闭环</h2><small id="schedule">6 指标转化漏斗 · 48h/7d 红黑榜 · 离线/可配置截图录入</small></div><div class="acct-top-actions"><button type="button" id="openMobileIngest">导入 48h/7d 数据图</button><button id="sync" class="primary">立即同步</button></div></div>
+<div id="feedback" role="status"></div><div id="sources"></div>
+<div class="row topline"><h2>作品漏斗诊断</h2><small>缺失值记为「—」，不按零计算</small></div>
+<div id="works"></div></section>
+<section id="showcase" aria-label="成品案例与视频打分" hidden></section>
+<section id="schedules" aria-label="定时任务" hidden></section>
+<section id="progress" aria-label="功能进度" hidden></section>
+<section id="skills" class="library" aria-label="Skill 复用库" hidden></section>
+<section id="assets" class="library" aria-label="资产指针库" hidden></section>
+<dialog><header><b id="filename"></b><button id="close">关闭</button></header><div id="preview"></div></dialog>
+<div id="inboxBackdrop" class="inbox-backdrop" hidden></div>
+<aside id="inboxDrawer" class="inbox-drawer" role="dialog" aria-modal="true" aria-labelledby="inboxTitle" hidden>
+<header class="inbox-head"><div class="inbox-head-title"><h2 id="inboxTitle">审批与提醒</h2><span id="inboxDrawerCount" class="inbox-head-pill" hidden>0</span></div><div class="inbox-head-actions"><button id="inboxMarkAll" type="button" hidden>全部标为已读</button><button id="inboxClose" type="button">关闭</button></div></header>
+<div id="inboxFilters" class="inbox-filters" role="group" aria-label="按类型筛选提醒"></div>
+<div id="inboxBody" class="inbox-body"></div>
+</aside>
+</main></body></html>

@@ -1,0 +1,15 @@
+{
+  "name": "Agent Factory · 多 Agent 可视化生产工厂",
+  "short_name": "Agent Factory",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f2",
+  "theme_color": "#125b50",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

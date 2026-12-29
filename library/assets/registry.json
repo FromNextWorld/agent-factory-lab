@@ -1,0 +1,48 @@
+{
+  "assets": [
+    {
+      "id": "Demo-Asset-01",
+      "name": "通用短剧/游戏工作室 · 主视觉封面排版规范",
+      "category": "image",
+      "status": "canonical",
+      "local_path": "examples/showcase.demo.json",
+      "tags": ["封面规范", "Studio-Bot", "双端安全区"],
+      "note": "包含 16:9 横屏与 3:4 竖屏双端安全区、高对比花字层级与示范条目指针。",
+      "updated_at": "2026-12-30T01:00:00+08:00"
+    },
+    {
+      "id": "Demo-Asset-02",
+      "name": "Agent Factory v1.0.0 系统拓扑与工单流转矢量图",
+      "category": "doc",
+      "status": "canonical",
+      "local_path": "docs/images/topology.svg",
+      "tags": ["架构图", "SVG", "Agent-Factory"],
+      "note": "包含独立可视化车间系统拓扑图（topology.svg）与沙箱工单流转图（factory.svg）原件指针。",
+      "sub_modules": [
+        { "key": "topology", "label": "系统拓扑图", "local_path": "docs/images/topology.svg", "note": "多工位调度与存储边界" },
+        { "key": "workflow", "label": "工单流转图", "local_path": "docs/images/factory.svg", "note": "查库、派单、验收与复用闭环" }
+      ],
+      "updated_at": "2026-12-30T01:00:00+08:00"
+    },
+    {
+      "id": "Demo-Asset-03",
+      "name": "发前视频打分与 48h 实测对账规则清单",
+      "category": "video",
+      "status": "canonical",
+      "local_path": "library/skills/prepublish-video-rubric/SKILL.md",
+      "tags": ["发前打分", "48h对账", "Studio-Bot"],
+      "note": "用于发前硬门禁体检、四维 100 分权重与 48h 实测对账校准的标准模板。",
+      "updated_at": "2026-12-30T01:00:00+08:00"
+    },
+    {
+      "id": "Demo-Asset-04",
+      "name": "窄屏零溢出响应式质检清单",
+      "category": "doc",
+      "status": "canonical",
+      "local_path": "library/skills/narrow-screen-check/references/checklist.md",
+      "tags": ["响应式", "UI验收", "窄屏"],
+      "note": "覆盖 1280x800 桌面端与 390x844 移动端全页签自动化验收标准。",
+      "updated_at": "2026-12-30T01:00:00+08:00"
+    }
+  ]
+}

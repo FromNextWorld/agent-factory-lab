@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="972" viewBox="0 0 1120 972" role="img" aria-labelledby="title desc">
+<title id="title">我的工厂 · 日常生产架构</title>
+<desc id="desc">独立需求、产线任务和资产衍生进入共享工单台，选择一个工位，交接并验收。失败回原单，通过交付。定稿、纠偏经验与工具供后续任务复用。</desc>
+<rect width="1120" height="972" rx="18" fill="#F8FAFB"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="36" y="27" width="56" height="56" rx="13" fill="#006E60" stroke="none" stroke-width="1.5"/>
+<path d="M47 70 V40 H53 L55 55 L65 48 V55 L79 48 V70 Z M54 63 H56 M63 63 H65 M72 63 H74" stroke="#FFFFFF" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="112" y="68" font-size="36" fill="#162F43" font-weight="700" text-anchor="start">我的工厂</text>
+<text x="1080" y="63" font-size="23" fill="#006E60" font-weight="700" text-anchor="end">日常生产架构</text>
+<path d="M36 104 H1084" stroke="#C6D6D8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="123" y="130" width="278" height="86" rx="13" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="262" y="165" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">独立需求</text>
+<text x="262" y="196" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">建单写清目标和验收条件</text>
+<path d="M262 217 v24" stroke="#3B5361" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M262 251 L255 239.94 L269 239.94 Z" stroke="#3B5361" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#3B5361"/>
+<rect x="421" y="130" width="278" height="86" rx="13" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="560" y="165" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">产线任务</text>
+<text x="560" y="196" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">关联源单和当前阶段</text>
+<path d="M560 217 v24" stroke="#3B5361" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M560 251 L553 239.94 L567 239.94 Z" stroke="#3B5361" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#3B5361"/>
+<rect x="719" y="130" width="278" height="86" rx="13" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="858" y="165" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">资产衍生</text>
+<text x="858" y="196" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">从已有定稿发起新需求</text>
+<path d="M858 217 v24" stroke="#3B5361" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M858 251 L851 239.94 L865 239.94 Z" stroke="#3B5361" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#3B5361"/>
+<rect x="123" y="253" width="874" height="108" rx="15" fill="#162F43" stroke="none" stroke-width="1.5"/>
+<text x="560" y="297" font-size="29" fill="#FFFFFF" font-weight="700" text-anchor="middle">共享工单台</text>
+<text x="560" y="335" font-size="21" fill="#D6F0EC" font-weight="400" text-anchor="middle">核对来源与权限　 /　 检索资产、Skill 和工具　 /　 检查依赖与占用</text>
+<path d="M560 362 V393" stroke="#3B5361" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M560 401 L553 389.94 L567 389.94 Z" stroke="#3B5361" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#3B5361"/>
+<rect x="123" y="403" width="874" height="156" rx="15" fill="#F0F5F7" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="560" y="439" font-size="21" fill="#162F43" font-weight="700" text-anchor="middle">按需选择工位，同一张单同时只由一个工位负责</text>
+<rect x="141" y="456" width="202" height="86" rx="10" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.3"/>
+<text x="242" y="492" font-size="24" fill="#006E60" font-weight="700" text-anchor="middle">Gemini</text>
+<text x="242" y="522" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">规划与评审</text>
+<rect x="353" y="456" width="202" height="86" rx="10" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.3"/>
+<text x="454" y="492" font-size="24" fill="#006E60" font-weight="700" text-anchor="middle">Claude</text>
+<text x="454" y="522" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">功能开发</text>
+<rect x="565" y="456" width="202" height="86" rx="10" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.3"/>
+<text x="666" y="492" font-size="24" fill="#006E60" font-weight="700" text-anchor="middle">Codex</text>
+<text x="666" y="522" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">排错与修复</text>
+<rect x="777" y="456" width="202" height="86" rx="10" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.3"/>
+<text x="878" y="492" font-size="24" fill="#006E60" font-weight="700" text-anchor="middle">DSH</text>
+<text x="878" y="522" font-size="19" fill="#3B5361" font-weight="400" text-anchor="middle">本地批量执行</text>
+<path d="M318 560 V592" stroke="#3B5361" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M318 601 L311 589.94 L325 589.94 Z" stroke="#3B5361" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#3B5361"/>
+<rect x="123" y="603" width="390" height="100" rx="14" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="318" y="643" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">提交产物与交接摘要</text>
+<text x="318" y="677" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">标明版本、改动、复查步骤和未测项</text>
+<path d="M514 653 H596" stroke="#3B5361" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M605 653 L593.94 660 L593.94 646 Z" stroke="#3B5361" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#3B5361"/>
+<rect x="607" y="603" width="390" height="100" rx="14" fill="#FFFFFF" stroke="#C6D6D8" stroke-width="1.5"/>
+<text x="802" y="643" font-size="23" fill="#162F43" font-weight="700" text-anchor="middle">按工单条件验收</text>
+<text x="802" y="677" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">自动检查或人工核验，保留证据</text>
+<path d="M998 653 H1051 Q1065 653 1065 639 V495 Q1065 481 1051 481 H1008" stroke="#A94C17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M999 481 L1010.06 474 L1010.06 488 Z" stroke="#A94C17" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#A94C17"/>
+<rect x="1011" y="529" width="98" height="76" rx="11" fill="#FFF2E4" stroke="none" stroke-width="1.5"/>
+<text x="1060" y="558" font-size="19" fill="#A94C17" font-weight="700" text-anchor="middle">未通过</text>
+<text x="1060" y="586" font-size="19" fill="#A94C17" font-weight="700" text-anchor="middle">原单返工</text>
+<path d="M802 704 V748" stroke="#006E60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M802 757 L795 745.94 L809 745.94 Z" stroke="#006E60" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#006E60"/>
+<text x="820" y="738" font-size="20" fill="#006E60" font-weight="700" text-anchor="start">通过</text>
+<rect x="123" y="759" width="874" height="138" rx="15" fill="#E6F3EE" stroke="#AED6C9" stroke-width="1.5"/>
+<text x="560" y="798" font-size="24" fill="#006E60" font-weight="700" text-anchor="middle">交付给原请求方，留下能复用的成果</text>
+<text x="270" y="838" font-size="21" fill="#162F43" font-weight="700" text-anchor="middle">定稿资产</text>
+<text x="270" y="873" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">地址、版本和适用范围</text>
+<text x="560" y="838" font-size="21" fill="#162F43" font-weight="700" text-anchor="middle">Skill</text>
+<text x="560" y="873" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">纠偏方法和复验步骤</text>
+<text x="850" y="838" font-size="21" fill="#162F43" font-weight="700" text-anchor="middle">工具索引</text>
+<text x="850" y="873" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">可复用工具及使用条件</text>
+<path d="M415 821 V877 M705 821 V877" stroke="#ABD1C5" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M122 829 H69 Q55 829 55 815 V321 Q55 307 69 307 H112" stroke="#006E60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M121 307 L109.94 314 L109.94 300 Z" stroke="#006E60" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#006E60"/>
+<rect x="11" y="524" width="88" height="78" rx="11" fill="#E6F3EE" stroke="none" stroke-width="1.5"/>
+<text x="55" y="554" font-size="20" fill="#006E60" font-weight="700" text-anchor="middle">下次</text>
+<text x="55" y="584" font-size="20" fill="#006E60" font-weight="700" text-anchor="middle">复用</text>
+<text x="560" y="942" font-size="18" fill="#3B5361" font-weight="400" text-anchor="middle">源单保留原始需求　 ·　 SQLite 记录执行状态　 ·　 原件留在项目中　 ·　 Git 管理索引与 Skill</text>
+</g>
+</svg>
